@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>נגה נגד המשפחה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playful arcade gift
+   IDEA a handheld game console whose cartridge is "Noga vs. the family"
+   PICTURE the live pixel-art battle in a living room, filling the console screen
+   COLOUR night purple ground, hot pink console, cream cards, gold for the boss
+   TYPE Rubik 900 with a hard pixel drop shadow + Rubik text (Hebrew)
+   LAYOUT one screen: slim title strip, then the 9:16 console screen as large as fits */
+:root{color-scheme:dark;--bg:#160f2e;--ink:#1b1030;--pink:#ff5d8f;--pinkD:#c2366b;--cream:#fff4e2;--gold:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:#fff;font:500 16px/1.5 Rubik,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:max(8px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background-image:radial-gradient(circle at 50% 30%,#2a1d55 0,#160f2e 70%)}
+header{width:var(--sw);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:8px}
+h1{font:900 clamp(22px,5vw,30px)/1.05 Rubik,sans-serif;margin:0;color:var(--pink);text-shadow:3px 3px 0 var(--pinkD)}
+.mute{font:700 13px Rubik,sans-serif;background:#2a1f4e;color:#fff;border:2px solid #4b3d85;border-radius:0;padding:6px 10px;cursor:pointer;min-height:36px}
+.console{width:var(--sw);background:var(--pink);padding:10px;box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--pinkD)}
+body{--sw:min(calc(100vw - 32px),calc((100svh - 112px)*9/16 + 20px),460px)}
+.screen{position:relative;width:100%;aspect-ratio:9/16;background:#000;overflow:hidden;box-shadow:inset 0 0 0 3px var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.who{position:absolute;top:.9%;right:4.4%;left:4.4%;display:flex;justify-content:space-between;font:700 12px Rubik,sans-serif;color:#fff;text-shadow:1px 1px 0 var(--ink);pointer-events:none}
+.say{position:absolute;top:7.5%;left:50%;transform:translateX(-50%);max-width:86%;background:#fff;color:var(--ink);font:700 14px/1.3 Rubik,sans-serif;padding:6px 10px;box-shadow:0 0 0 3px var(--ink);text-align:center;pointer-events:none;transition:opacity .25s;width:max-content}
+.say::after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink)}
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(22,15,46,.45)}
+.card{width:100%;max-width:330px;background:var(--cream);color:var(--ink);padding:18px 18px 16px;box-shadow:0 0 0 4px var(--ink),6px 6px 0 4px rgba(0,0,0,.45);text-align:center;max-height:100%;overflow-y:auto}
+.card h2,.letter h2{text-shadow:3px 3px 0 #ffc2d4}
+.card h2{font:900 clamp(26px,7.5vw,34px)/1.05 Rubik,sans-serif;margin:4px 0 8px;color:var(--pinkD)}
+.card .lv{font:800 13px Rubik,sans-serif;color:#6b5a8e;margin:0}
+.card p{margin:6px 0;font-size:15px}
+.card q{display:block;font-weight:700;font-size:16px;margin:8px 0 4px}
+.card q::before,.card q::after{content:'"'}
+.portrait{width:96px;height:96px;image-rendering:pixelated;display:block;margin:2px auto}
+.btn{font:800 17px Rubik,sans-serif;background:var(--pink);color:#fff;border:0;padding:12px 22px;margin-top:12px;cursor:pointer;box-shadow:0 0 0 3px var(--ink),4px 4px 0 3px var(--ink);min-height:48px;text-shadow:1px 1px 0 var(--pinkD)}
+.btn:hover{background:#ff7aa3}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 3px var(--ink),1px 1px 0 3px var(--ink)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.btn.alt{background:#fff;color:var(--ink);text-shadow:none;font-size:14px;padding:8px 14px;min-height:40px}
+.how{font-size:13px!important;color:#5d4f7a}
+.boss h2{color:#b8860b}
+.letter{position:absolute;inset:0;background:var(--cream);color:var(--ink);overflow-y:auto;padding:22px 20px 24px;text-align:right}
+.letter .hearts{display:flex;justify-content:center;gap:10px;margin-bottom:6px}
+.letter .hearts img{width:28px;height:24px;image-rendering:pixelated}
+.letter h2{font:900 clamp(30px,9vw,40px)/1.05 Rubik,sans-serif;color:var(--pinkD);margin:6px 0 10px}
+.letter p{font-size:17px;line-height:1.6;margin:0 0 12px;min-height:1em}
+.letter .sign{font-weight:800;color:var(--pinkD)}
+.letter .end{text-align:center;opacity:0;transition:opacity .5s}
+.letter .end.on{opacity:1}
+.hint{font-size:13px;color:#a99cd0;margin-top:14px;text-align:center}
+@media(hover:none){.kbd{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>נגה נגד המשפחה</h1>
+  <button class="mute" id="mute" type="button">צליל: פועל</button>
+</header>
+<div class="console">
+  <div class="screen" id="screen">
+    <canvas id="c" width="180" height="320"></canvas>
+    <div class="who" id="who" hidden><span id="whoName"></span><span id="whoHp"></span></div>
+    <div class="say" id="say" style="opacity:0"></div>
+    <div class="ov" id="ov"></div>
+  </div>
+</div>
+<div class="hint">גוררים את האצבע כדי לזוז, נגה זורקת לבבות לבד<span class="kbd"> · במחשב: חיצים</span></div>
+
+<script>
+{
+/* ===== כאן עורכים: שמות, משפטים והברכה בסוף ===== */
+const CONFIG={
+  family:[
+    {name:'האח הקטן',hp:24,item:'lego',hair:'#6b3a1f',shirt:'#3bb273',shirtD:'#23824f',look:['cap','brows'],
+     intro:'זה החדר שלי! ויש לי מלא לגו.',
+     lines:['אני אגיד לאמא!','לגו בכף הרגל, מגיע לך!','זה שלי, אני ראיתי ראשון!'],
+     lose:'בסדר, בסדר... ניצחת. אבל אל תספרי לאף אחד.'},
+    {name:'האחות',hp:34,item:'brush',hair:'#3a1a10',shirt:'#9b5de5',shirtD:'#6a3bb0',look:['long','bow','brows'],
+     intro:'לקחת לי את הקפוצ\'ון? זאת מלחמה.',
+     lines:['התור שלי למקלחת!','אל תיגעי לי באיפור!','אני עם המברשת ואני לא מפחדת'],
+     lose:'טוב. תשאירי את הקפוצ\'ון. רק היום.'},
+    {name:'אבא',hp:44,item:'remote',hair:'#5b5f73',shirt:'#3a6ff0',shirtD:'#2546a8',look:['glasses','stache'],
+     intro:'מי השאיר את המזגן דלוק?!',
+     lines:['אני רק מחפש את השלט...','כשאני הייתי בגילך...','מה, החשמל בחינם?!'],
+     lose:'גאה בך. עכשיו תכבי את האור.'},
+    {name:'אמא',hp:90,item:'slipper',boss:true,hair:'#8a2f1a',shirt:'#ef3b4f',shirtD:'#a81f33',look:['long','crown','brows','lips'],
+     intro:'הבוס הסופי. יש לי כפכף ואני יודעת להשתמש בו.',
+     lines:['סידרת את החדר?!','האוכל מתקרר!','עוד מילה אחת...'],
+     rage:'עכשיו אני באמת כועסת!',
+     lose:'...טוב. את יכולה לצאת הערב.'}
+  ],
+  greeting:{
+    title:'נגה,',
+    body:[
+      'ניצחת את כל המשפחה, כולל הבוס הסופי. ידעתי שתצליחי.',
+      'רציתי להגיד לך שאת אחד האנשים הכי מיוחדים בחיים שלי. את מצחיקה, אמיצה וטובה, וכל יום איתך הוא יום טוב יותר.',
+      'אז הנה, משחק שלם שנבנה רק בשבילך. תודה שאת את.'
+    ],
+    sign:'באהבה, ממני'
+  }
+};
+/* ================================================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cv=$('#c'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+const W=180,H=320;
+
+/* ---------- sprites ---------- */
+const PAL={k:'#1b1030',s:'#f6c7a0',S:'#dc9d78',c:'#ff9db3',e:'#1b1030',w:'#ffffff',r:'#b8264a',R:'#ef3b4f',B:'#2b2d6e',y:'#ffd23f',Y:'#d99a00',p:'#ff5d8f',P:'#c2366b',x:'#9aa0b8',X:'#3c3f58',o:'#f08a24',n:'#8a5a34',N:'#5e3a1e',b:'#3a6ff0',g:'#3bb273'};
+function sprite(rows,extra={}){
+  const h=rows.length,w=Math.max(...rows.map(r=>r.length));
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  rows.forEach((row,j)=>[...row].forEach((ch,i)=>{const col=extra[ch]||PAL[ch];if(ch!=='.'&&col){x.fillStyle=col;x.fillRect(i,j,1,1)}}));
+  return c;
+}
+const BASE=[
+"....kkkkkkkk....",
+"...khhhhhhhhk...",
+"..khhhhhhhhhhk..",
+"..khsssssssshk..",
+"..kswwsssswwsk..",
+"..kseesssseesk..",
+"..kcssssssssck..",
+"..ksssrrrrsssk..",
+"...ksssssssk....",
+"..kkttttttttkk..",
+".kttttttttttttk.",
+"ksttTttttttTttsk",
+"kstTttttttttTtsk",
+".kkTTTTTTTTTTkk.",
+"...kBBBkkBBBk...",
+"...kkkk..kkkk..."];
+const LOOKS={
+  cap:[-1,0,["...bbbbbbbbbb...","..bbbbbbbbbbbb..","..kbbbbbbbbbbbbb"]],
+  brows:[3,0,["....kk....kk...."]],
+  bow:[-1,11,["pp.pp","pPyPp","pp.pp"]],
+  glasses:[3,0,["...kkkk..kkkk...","...k..kkkk..k...","...k..k..k..k...","...kkkk..kkkk..."]],
+  stache:[7,0,["....hhhhhhhh...."]],
+  lips:[7,0,["......RRRR......"]],
+  crown:[-3,0,["....y..yy..y....","....yyyRyyyy....","....YYYYYYYY...."]],
+  long:[2,0,Array.from({length:9},()=>"kh............hk")]
+};
+function person(f){
+  const g=Array.from({length:20},()=>Array(20).fill('.'));
+  const stamp=(rows,oy,ox)=>rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.'){const Y=oy+j+3,X=ox+i+2;if(g[Y]&&X<20)g[Y][X]=ch}}));
+  const order=['long','base','cap','brows','bow','glasses','stache','lips','crown'];
+  order.forEach(k=>{if(k==='base')stamp(BASE,0,0);else if(f.look.includes(k)){const[oy,ox,rows]=LOOKS[k];stamp(rows,oy,ox)}});
+  return sprite(g.map(r=>r.join('')),{h:f.hair,t:f.shirt,T:f.shirtD});
+}
+const NOGA=sprite([
+"...kkkkkk...","..khhhhhhk..",".khHhhhhhhk.",".khsssssshk.",".khswsswshk.",".khsesseshk.",
+".khcsrrschk.","khhhkssskhhk","khkppppppkhk","khpppwwppphk","ksppppppppsk",".kpPppppPpk.",
+".kPPPPPPPPk.","..kBBkkBBk..","..kBBkkBBk..","..kkk..kkk.."],{h:'#4a2316',H:'#7b3f22'});
+const ITEMS={
+  heart:sprite([".p.p.","pwppp","ppppp",".ppp.","..p.."]),
+  lego:sprite([".R..R.","RRRRRR","RRRRRR","rrrrrr"]),
+  brush:sprite(["pppp","pPPp","pPPp","pppp",".nn.",".nn.",".nn.",".NN."]),
+  remote:sprite(["XXXX","XRXX","XXXX","XwwX","XXXX","XwwX","XXXX","kkkk"]),
+  slipper:sprite([".nnn.","nbbbn","nbbbn","nnnnn","nnnnn","nnnnn","nnnnn",".NNN."])
+};
+const BIGHEART=sprite([".kk.kk.","kppkppk","kpwpppk","kpppppk",".kpppk.","..kpk..","...k..."]);
+const EMPTYHEART=sprite([".kk.kk.","kXXkXXk","kXXXXXk","kXXXXXk",".kXXXk.","..kXk..","...k..."]);
+const FAM=CONFIG.family.map(person);
+const url=(c,s)=>{const o=document.createElement('canvas');o.width=c.width*s;o.height=c.height*s;const x=o.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(c,0,0,o.width,o.height);return o.toDataURL()};
+
+/* ---------- living room background ---------- */
+const bg=document.createElement('canvas');bg.width=W;bg.height=H;
+{const b=bg.getContext('2d');const R=(c,x,y,w,h)=>{b.fillStyle=c;b.fillRect(x,y,w,h)};
+R('#2a1f4e',0,0,W,H);for(let x=0;x<W;x+=12)R('#30245a',x,0,6,250);
+R('#1b1030',12,94,44,52);R('#122046',14,96,40,48);R('#f6e7a8',38,102,8,8);R('#122046',41,102,5,4);
+[[20,104],[28,128],[46,132],[22,138],[48,118]].forEach(([x,y])=>R('#c9d4ff',x,y,1,1));
+R('#1b1030',33,96,2,48);R('#1b1030',14,119,40,2);
+R('#1b1030',122,98,44,34);R('#ffd23f',124,100,40,30);R('#ff9db3',127,103,34,24);
+[[131,'#3bb273'],[139,'#9b5de5'],[147,'#3a6ff0'],[155,'#ef3b4f']].forEach(([x,c])=>{R('#f6c7a0',x,110,5,5);R(c,x-1,116,7,9)});
+R('#1b1030',0,248,W,2);R('#e9d8c4',0,250,W,4);R('#6b4430',0,254,W,66);
+for(let y=262;y<H;y+=9)R('#5a3826',0,y,W,1);for(let y=254,i=0;y<H;y+=9,i++)for(let x=(i%2)*22;x<W;x+=44)R('#5a3826',x,y,1,9);
+R('#1b1030',22,268,136,40);R('#c2366b',24,270,132,36);R('#ff5d8f',28,274,124,2);R('#ff5d8f',28,300,124,2);}
+
+/* ---------- sound ---------- */
+let AC=null,muted=false,lastTick=0;
+function beep(f,d,type='square',v=.05,slide=0,delay=0){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const jingle=ns=>ns.forEach((n,i)=>beep(n,.16,'square',.05,0,i*.12));
+$('#mute').onclick=e=>{muted=!muted;e.target.textContent=muted?'צליל: כבוי':'צליל: פועל'};
+
+/* ---------- state ---------- */
+let S={scene:'title',level:0,retries:[0,0,0,0]};
+let G=null,T=0;
+const keys={};
+addEventListener('keydown',e=>{keys[e.key]=1;if(e.key.startsWith('Arrow')&&S.scene==='battle')e.preventDefault()});
+addEventListener('keyup',e=>{keys[e.key]=0});
+const scr=$('#screen');let drag=null;
+scr.addEventListener('pointerdown',e=>{if(S.scene!=='battle')return;drag={x:e.clientX,y:e.clientY};scr.setPointerCapture?.(e.pointerId)});
+scr.addEventListener('pointermove',e=>{if(!drag||!G)return;const k=W/scr.clientWidth*1.35;G.nx+=(e.clientX-drag.x)*k;G.ny+=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY}});
+const endDrag=()=>drag=null;scr.addEventListener('pointerup',endDrag);scr.addEventListener('pointercancel',endDrag);
+
+let sayTimer=0;
+function say(who,text){const el=$('#say');el.textContent=(who?who+': ':'')+text;el.style.opacity=1;clearTimeout(sayTimer);sayTimer=setTimeout(()=>el.style.opacity=0,2600)}
+
+function startBattle(){
+  const f=CONFIG.family[S.level],r=S.retries[S.level];
+  const ease=Math.max(.45,.8**r),hp=5+r*2;
+  G={t:0,f,ease,sp:.7+.3*ease,hp,maxHp:hp,nx:90,ny:285,inv:1,shots:[],eb:[],parts:[],picks:[],fireT:0,pickT:8,sayT:3,shake:0,over:false,
+     e:{x:90,y:62,hp:f.hp,max:f.hp,patT:1.6,n:0,burst:0,burstT:0,rot:0,phase:1,flash:0}};
+  S.scene='battle';hideOv();$('#who').hidden=false;$('#whoName').textContent=f.name;
+  say(f.name,f.intro);
+}
+function aimed(off,spd,kind){const e=G.e,a=Math.atan2(G.ny-e.y,G.nx-e.x)+off;shoot(a,spd,kind)}
+function shoot(a,spd,kind){const e=G.e,v=spd*G.sp;G.eb.push({x:e.x,y:e.y+10,vx:Math.cos(a)*v,vy:Math.sin(a)*v,k:kind||G.f.item,a:0,va:(Math.random()<.5?-1:1)*(4+Math.random()*4)})}
+const PAT={
+  lego(e,dt){if((e.patT-=dt)<=0){e.patT=1.05/G.ease;e.n++;aimed(0,80);if(e.n%3===0){aimed(-.45,75);aimed(.45,75)}}},
+  brush(e,dt){if((e.patT-=dt)<=0){e.patT=1.0/G.ease;[-.38,0,.38].forEach(o=>aimed(o,82))}},
+  remote(e,dt){if((e.patT-=dt)<=0){e.patT=1.8/G.ease;e.burst=4;e.burstT=0}
+    if(e.burst>0&&(e.burstT-=dt)<=0){e.burstT=.14;e.burst--;aimed((Math.random()-.5)*.2,105)}},
+  slipper(e,dt){const p2=e.phase===2;if((e.patT-=dt)<=0){e.patT=(p2?1.25:1.5)/G.ease;e.rot+=.33;const n=p2?12:9;for(let i=0;i<n;i++)shoot(e.rot+i*Math.PI*2/n,p2?68:60)}
+    if(p2&&(e.burstT-=dt)<=0){e.burstT=.9/G.ease;aimed(0,90)}}
+};
+function burst(x,y,cols,n,spd){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=spd*(.3+Math.random());G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-20,life:.6+Math.random()*.6,c:cols[i%cols.length]})}}
+
+function update(dt){
+  const g=G,e=g.e,f=g.f;g.t+=dt;
+  const mv=110*dt;if(keys.ArrowLeft||keys.a)g.nx-=mv;if(keys.ArrowRight||keys.d)g.nx+=mv;if(keys.ArrowUp||keys.w)g.ny-=mv;if(keys.ArrowDown||keys.s)g.ny+=mv;
+  g.nx=Math.max(10,Math.min(170,g.nx));g.ny=Math.max(165,Math.min(292,g.ny));
+  if(g.inv>0)g.inv-=dt;if(g.shake>0)g.shake-=dt;if(e.flash>0)e.flash-=dt;
+  if(g.over){g.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;p.life-=dt});return}
+  if((g.fireT-=dt)<=0){g.fireT=.15;g.shots.push({x:g.nx,y:g.ny-16})}
+  const amp=f.boss?(e.phase===2?62:52):48,spd=.7+S.level*.12+(e.phase===2?.35:0);
+  e.x=90+Math.sin(g.t*spd)*amp;e.y=(f.boss?80:60)+Math.sin(g.t*1.7)*6;
+  PAT[f.item](e,dt);
+  const hw=f.boss?24:16,hh=f.boss?26:18;
+  g.shots=g.shots.filter(s=>{s.y-=210*dt;if(Math.abs(s.x-e.x)<hw&&Math.abs(s.y-e.y)<hh){e.hp--;e.flash=.07;burst(s.x,s.y,['#ff5d8f','#fff'],3,40);
+      if(T-lastTick>.07){beep(900,.03,'square',.015);lastTick=T}return false}return s.y>-6});
+  if(f.boss&&e.phase===1&&e.hp<=e.max/2){e.phase=2;g.shake=.5;say(f.name,f.rage);beep(120,.4,'sawtooth',.06,60);g.eb=[]}
+  const hit=g.inv<=0;
+  g.eb=g.eb.filter(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;
+    if(hit&&g.inv<=0&&Math.hypot(b.x-g.nx,b.y-(g.ny-2))<5.5){g.hp--;g.inv=1.3;g.shake=.25;beep(220,.25,'sawtooth',.06,90);burst(g.nx,g.ny,['#ff5d8f','#ffd23f'],10,60);return false}
+    return b.x>-10&&b.x<W+10&&b.y>-10&&b.y<H+10});
+  if((g.pickT-=dt)<=0){g.pickT=9;g.picks.push({x:e.x,y:e.y+20})}
+  g.picks=g.picks.filter(p=>{p.y+=38*dt;p.x+=Math.sin(g.t*3+p.y*.05)*.4;
+    if(Math.hypot(p.x-g.nx,p.y-g.ny)<12){g.hp=Math.min(g.maxHp,g.hp+1);beep(660,.1,'square',.04);beep(990,.14,'square',.04,0,.08);burst(p.x,p.y,['#ff5d8f','#fff'],8,40);return false}return p.y<H});
+  g.parts=g.parts.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;return(p.life-=dt)>0});
+  if((g.sayT-=dt)<=0){g.sayT=5+Math.random()*3;say(f.name,f.lines[Math.floor(Math.random()*f.lines.length)])}
+  $('#whoHp').textContent=Math.max(0,e.hp)+'/'+e.max;
+  if(e.hp<=0){g.over=true;g.eb=[];burst(e.x,e.y,['#ffd23f','#ff5d8f','#fff','#3a6ff0','#3bb273'],60,110);jingle([523,659,784,1047]);setTimeout(levelWon,1400)}
+  else if(g.hp<=0){g.over=true;setTimeout(levelLost,900)}
+}
+
+/* ---------- render ---------- */
+function drawC(img,x,y,s,a=0){const w=img.width*s,h=img.height*s;if(!a){ctx.drawImage(img,Math.round(x-w/2),Math.round(y-h/2),w,h);return}ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(a);ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore()}
+function render(){
+  ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;
+  if(G&&G.shake>0)ctx.translate((Math.random()-.5)*4,(Math.random()-.5)*4);
+  ctx.drawImage(bg,0,0);
+  if(S.scene!=='battle'||!G){
+    FAM.forEach((img,i)=>drawC(img,25+i*43,58+Math.sin(T*2+i)*3,2));
+    for(let i=0;i<6;i++){const y=(H-((T*40+i*55)%260))-30;drawC(ITEMS.heart,90+Math.sin(T*2+i*1.7)*30,y,1)}
+    drawC(NOGA,90,284+Math.sin(T*4)*1.5,2);return;
+  }
+  const g=G,e=g.e,f=g.f;
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(Math.round(e.x-14),Math.round(e.y+(f.boss?30:20)),28,3);
+  if(e.hp>0){ctx.globalAlpha=e.flash>0?.45:1;drawC(FAM[S.level],e.x,e.y,f.boss?3:2);ctx.globalAlpha=1}
+  g.picks.forEach(p=>drawC(BIGHEART,p.x,p.y,1+(Math.sin(g.t*8)>0?.0:0)));
+  g.shots.forEach(s=>drawC(ITEMS.heart,s.x,s.y,1));
+  g.eb.forEach(b=>drawC(ITEMS[b.k],b.x,b.y,1,b.a));
+  if(!(g.inv>0&&Math.floor(g.t*14)%2)&&g.hp>0)drawC(NOGA,g.nx,g.ny,2);
+  if(g.inv>0||drag){ctx.fillStyle='#fff';ctx.fillRect(Math.round(g.nx)-1,Math.round(g.ny)-3,3,3)}
+  g.parts.forEach(p=>{ctx.fillStyle=p.c;ctx.fillRect(Math.round(p.x),Math.round(p.y),2,2)});
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle='#1b1030';ctx.fillRect(7,13,166,7);ctx.fillStyle='#4b3d85';ctx.fillRect(8,14,164,5);
+  ctx.fillStyle=f.boss?'#ffd23f':'#ef3b4f';ctx.fillRect(8,14,Math.round(164*Math.max(0,e.hp)/e.max),5);
+  for(let i=0;i<g.maxHp;i++)ctx.drawImage(i<g.hp?BIGHEART:EMPTYHEART,6+(i%12)*9,H-10-Math.floor(i/12)*8);
+}
+
+/* ---------- overlays ---------- */
+const ov=$('#ov');
+function showOv(html,cls=''){ov.innerHTML='<div class="card '+cls+'">'+html+'</div>';ov.hidden=false;S.scene=S.scene==='battle'?'pause':S.scene;$('#who').hidden=true;ov.querySelector('.btn')?.focus({preventScroll:true})}
+function hideOv(){ov.hidden=true;ov.innerHTML=''}
+const portrait=i=>'<img class="portrait" alt="" src="'+url(FAM[i],5)+'">';
+function title(){S.scene='title';G=null;
+  showOv('<h2>נגה נגד<br>המשפחה</h2><p>ארבעה שלבים. ארבעה בני משפחה. בוס סופי אחד עם כפכף.</p><p class="how">גוררים את האצבע על המסך כדי לזוז ולהתחמק. נגה זורקת לבבות לבד. לבבות שנופלים מחזירים חיים.</p><button class="btn" data-act="go">התחילי</button>')}
+function intro(){S.scene='intro';G=null;const f=CONFIG.family[S.level],n=CONFIG.family.length;
+  showOv('<p class="lv">'+(f.boss?'הבוס הסופי':'שלב '+(S.level+1)+' מתוך '+n)+'</p>'+portrait(S.level)+'<h2>'+esc(f.name)+'</h2><q>'+esc(f.intro)+'</q><button class="btn" data-act="fight">להילחם!</button>',f.boss?'boss':'')}
+function levelWon(){const f=CONFIG.family[S.level];S.scene='clear';
+  if(f.boss){showOv('<p class="lv">הבוס הסופי הובס</p><img class="portrait" alt="" src="'+url(NOGA,6)+'" style="width:72px;height:96px"><h2>ניצחת את כל המשפחה!</h2><q>'+esc(f.lose)+'</q><button class="btn" data-act="letter">יש לך הודעה ממני</button>','boss');jingle([523,659,784,659,784,1047]);return}
+  showOv('<p class="lv">ניצחון!</p>'+portrait(S.level)+'<h2>'+esc(f.name)+'</h2><q>'+esc(f.lose)+'</q><button class="btn" data-act="next">לשלב הבא</button>')}
+function levelLost(){S.scene='lost';const f=CONFIG.family[S.level];
+  showOv('<p class="lv">אוי, נגה!</p>'+portrait(S.level)+'<h2>עוד ניסיון</h2><p>'+esc(f.name)+' התעייף/ה קצת, ולך יש עכשיו עוד שני לבבות. הפעם זה יהיה קל יותר.</p><button class="btn" data-act="retry">עוד פעם</button>')}
+function letter(){S.scene='letter';G=null;const gr=CONFIG.greeting,h=url(BIGHEART,4);
+  ov.innerHTML='<div class="letter"><div class="hearts">'+('<img alt="" src="'+h+'">').repeat(5)+'</div><h2>'+esc(gr.title)+'</h2>'+gr.body.map(()=>'<p></p>').join('')+'<p class="sign"></p><div class="end"><button class="btn alt" data-act="again">לשחק שוב</button></div></div>';
+  ov.hidden=false;const ps=[...ov.querySelectorAll('.letter p')],texts=[...gr.body,gr.sign];let i=0,j=0,done=false;
+  const finish=()=>{done=true;ps.forEach((p,k)=>p.textContent=texts[k]);ov.querySelector('.end').classList.add('on')};
+  ov.querySelector('.letter').addEventListener('click',e=>{if(!e.target.closest('.btn'))finish()});
+  (function type(){if(done)return;if(i>=texts.length){finish();return}j++;ps[i].textContent=texts[i].slice(0,j);if(j%3===0)beep(1200,.02,'square',.01);if(j>=texts[i].length){i++;j=0;setTimeout(type,350)}else setTimeout(type,38)})();
+}
+ov.addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;beep(700,.06,'square',.03);
+  if(a==='go'){S.level=0;S.retries=[0,0,0,0];intro()}
+  else if(a==='fight')startBattle();
+  else if(a==='next'){S.level++;intro()}
+  else if(a==='retry'){S.retries[S.level]++;startBattle()}
+  else if(a==='letter')letter();
+  else if(a==='again')title()});
+
+/* ---------- loop ---------- */
+let last=performance.now();
+function frame(now){const dt=Math.min(.033,(now-last)/1000);last=now;T+=dt;try{if(S.scene==='battle'&&G)update(dt);render()}catch(err){console.error(err)}requestAnimationFrame(frame)}
+window.__game={win:()=>{if(G)G.e.hp=0},state:()=>S};
+window.claude?.hot?.snapshot?.(()=>({level:S.level,retries:S.retries,scene:S.scene}));
+function start(d){if(d&&typeof d.level==='number'){S.level=d.level;S.retries=d.retries||S.retries;d.scene==='letter'?letter():d.scene==='title'?title():intro()}else title();requestAnimationFrame(frame)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
