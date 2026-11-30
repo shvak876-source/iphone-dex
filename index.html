@@ -66,15 +66,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelate
 {
 /* ===================== כאן עורכים: אויבות, משפטים והברכה ===================== */
 const ENEMIES=[
-  {id:'nofar',name:'NOFAR',he:'נופר',hp:170,dmg:5,world:'SUNSET STATION',col:'#c25a08',
+  {id:'nofar',name:'NOFAR',he:'נופר',hp:260,dmg:8,world:'SUNSET STATION',col:'#c25a08',
    intro:'רגע, רק עוד סלפי אחד ואז אני מחסלת אותך.',
    lines:['אל תיגעי לי בבגדים!','התור שלי למקלחת!','חמניות לכל הכיוונים!','שנייה, אני מעלה סטורי'],
    rage:'עכשיו באמת עצבנת אותי!',lose:'טוב, ניצחת. אבל הטופ הכתום נשאר שלי.'},
-  {id:'snow',name:'SNOW',he:'סנואו',hp:240,dmg:6,world:'FROZEN HELL',col:'#2a6a9a',
+  {id:'snow',name:'SNOW',he:'סנואו',hp:380,dmg:10,world:'FROZEN HELL',col:'#2a6a9a',
    intro:'ווף! ווף! (תרגום: תני חטיף או שתסבלי)',
    lines:['ווף!','גררר...','מגיע לי חטיף!','שלג יורד עלייך!'],
    rage:'ווווף!!! (הוא באמת כועס)',lose:'ווף... (תרגום: טוב, אני עדיין אוהב אותך)'},
-  {id:'evil',name:'EVIL NOGA',he:'נגה האפלה',hp:340,dmg:7,world:'THE DARK SIDE',col:'#5a0a0a',boss:1,
+  {id:'evil',name:'EVIL NOGA',he:'נגה האפלה',hp:560,dmg:12,world:'THE DARK SIDE',col:'#5a0a0a',boss:1,
    intro:'אני את, רק יותר אפלה. בואי נראה מי הנגה האמיתית.',
    lines:['את לא יכולה לנצח את עצמך','החושך תמיד מנצח','נו באמת, זה כל מה שיש לך?'],
    rage:'מספיק לשחק!',lose:'...איך?! את יותר חזקה ממני.'}
@@ -237,13 +237,13 @@ const BUL={
 };
 const HEART=mini(9,8,p=>{p.P([[0,2],[2,0],[4,1],[6,0],[8,2],[8,4],[4,8],[0,4]],'#ff4f6a');p.D(2,2,'#ffc0c8');p.out('#3a0606')});
 const ICON={
-  heal:mini(14,14,p=>{p.R(0,0,14,14,'#e8e2d8');p.R(1,1,12,1,'#ffffff');p.P([[3,5],[5,3],[7,4],[9,3],[11,5],[11,7],[7,11],[3,7]],'#e0203a');p.D(5,5,'#ffb0b8');p.out('#1a0a06')}),
+  heal:mini(14,16,p=>{p.R(5,0,4,2,'#8a5a34');p.R(5,2,4,3,'#d8e8f0');p.E(7,10,6,5.5,'#d8e8f0');p.E(7,10.5,5,4.5,'#e0203a');p.R(6,7,2,6,'#ffffff');p.R(4,9,6,2,'#ffffff');p.D(4,7,'#ff8a9a');p.out('#1a0a06')}),
   triple:mini(14,14,p=>{p.R(0,0,14,14,'#1d4a8a');[[3,3],[7,2],[11,3]].forEach(([x,y])=>{p.R(x-1,y+2,2,7,'#9fd0ff');p.D(x-1,y+1,'#ffffff');p.D(x,y+1,'#ffffff')});p.out('#050a1a')}),
   rapid:mini(14,14,p=>{p.R(0,0,14,14,'#2a2a2a');p.P([[8,1],[3,8],[7,8],[5,13],[11,5],[7,5]],'#ffd23f');p.out('#000000')}),
   shield:mini(14,14,p=>{p.R(0,0,14,14,'#0f4a52');p.P([[3,2],[11,2],[11,7],[7,12],[3,7]],'#5fe3f0');p.R(6,3,2,7,'#d0fbff');p.out('#021416')}),
   berserk:mini(14,14,p=>{p.R(0,0,14,14,'#7a0a06');p.R(2,3,4,1,'#ffd060');p.R(5,4,1,2,'#ffd060');p.R(2,6,4,1,'#ffd060');p.R(2,7,1,2,'#ffd060');p.R(2,9,4,1,'#ffd060');p.L(8,3,12,9,'#ffd060');p.L(12,3,8,9,'#ffd060');p.out('#1a0000')})
 };
-const BOOSTS={heal:{name:'HEALTH',t:0},triple:{name:'TRIPLE SHOT',t:10},rapid:{name:'RAPID FIRE',t:10},shield:{name:'SHIELD',t:7},berserk:{name:'BERSERK',t:10}};
+const BOOSTS={heal:{name:'HEALTH +30',t:0},triple:{name:'TRIPLE SHOT',t:10},rapid:{name:'RAPID FIRE',t:10},shield:{name:'SHIELD',t:5},berserk:{name:'BERSERK',t:10}};
 
 /* ---------- pixel font ---------- */
 const FONT={};
@@ -349,8 +349,8 @@ ui.addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.
 function title(){S.scene='title';S.st=0;B=null;$('#letter').hidden=true;msgEl.style.opacity=0;setUI('<button class="btn" data-act="go">התחילי</button><p style="font-size:13px">גוררים את האצבע כדי לזוז, נגה יורה לבד</p>')}
 function goVS(){S.scene='vs';S.st=0;B=null;msgEl.style.opacity=0;const E=ENEMIES[S.level];setUI('<span class="tap" id="tapHint" style="visibility:hidden">לחצי על המסך כדי להילחם</span>','shade');noise(.3,.12,400)}
 function startBattle(){
-  const E=ENEMIES[S.level],r=S.retries[S.level],ease=Math.max(.4,.78*.8**r),mx=150+r*40;
-  B={t:0,E,ease,nx:108,ny:H-54,hp:mx,max:mx,inv:1.5,fireT:0,shots:[],eb:[],parts:[],picks:[],pickT:4,boost:{},sayT:6,shake:0,flash:0,flashC:'#ff0000',hurtT:0,banner:null,over:false,amb:[],
+  const E=ENEMIES[S.level],r=S.retries[S.level],ease=Math.max(.5,.82**r),mx=100+r*30;
+  B={t:0,E,ease,nx:108,ny:H-54,hp:mx,max:mx,inv:1.5,fireT:0,shots:[],eb:[],parts:[],picks:[],pickT:6,boost:{},sayT:6,shake:0,flash:0,flashC:'#ff0000',hurtT:0,banner:null,over:false,amb:[],
     e:{x:108,y:90,hp:E.hp,max:E.hp,phase:1,ta:1.5,tb:3.5,tc:5,td:7,spin:0,vis:1,mode:'move',tx:108,ty:90,hurtT:0,burst:0,burstT:0,mt:0}};
   S.scene='battle';setUI('');say(E.he,E.intro);
 }
@@ -414,20 +414,20 @@ function update(dt){
   enemyAI(dt);
   const[hw,hh]=EBOX[E.id];
   b.shots=b.shots.filter(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;
-    if(e.vis>.5&&Math.abs(s.x-e.x)<hw&&Math.abs(s.y-e.y)<hh){e.hp-=s.big?4:3;e.hurtT=.05;burst(s.x,s.y,s.big?['#ff3a10','#ffd060']:['#ff4f9a','#ffffff'],3,50,.3);if(Math.random()<.3)beep(s.big?300:900,.03,'square',.015);return false}
+    if(e.vis>.5&&Math.abs(s.x-e.x)<hw&&Math.abs(s.y-e.y)<hh){e.hp-=s.big?4:2;e.hurtT=.05;burst(s.x,s.y,s.big?['#ff3a10','#ffd060']:['#ff4f9a','#ffffff'],3,50,.3);if(Math.random()<.3)beep(s.big?300:900,.03,'square',.015);return false}
     return s.y>-10&&s.x>-10&&s.x<W+10});
   if(e.phase===1&&e.hp<=e.max/2){e.phase=2;b.shake=.5;b.flash=.35;b.flashC=E.id==='snow'?'#bfe6ff':'#ff0000';say(E.he,E.rage);noise(.6,.2,300)}
   const shield=!!b.boost.shield,dmg=E.dmg*(.7+.3*b.ease);
-  const hurt=d=>{if(b.inv>0||shield)return;b.hp-=d;b.inv=1.5;b.shake=.25;b.flash=.15;b.flashC='#ff0000';b.hurtT=.6;beep(140,.25,'sawtooth',.07,60);burst(b.nx,b.ny-4,['#ff2a1a','#ffd060'],12,70)};
+  const hurt=d=>{if(b.inv>0||shield)return;b.hp-=d;b.inv=1.2;b.shake=.25;b.flash=.15;b.flashC='#ff0000';b.hurtT=.6;beep(140,.25,'sawtooth',.07,60);burst(b.nx,b.ny-4,['#ff2a1a','#ffd060'],12,70)};
   b.eb=b.eb.filter(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.rot+=q.va*dt;
     const d=Math.hypot(q.x-b.nx,q.y-(b.ny-4));
     if(shield&&d<16){burst(q.x,q.y,['#5fe3f0','#ffffff'],4,40,.3);return false}
-    if(d<q.r+1&&b.inv<=0){hurt(dmg);return false}
+    if(d<q.r+2&&b.inv<=0){hurt(dmg);return false}
     return q.x>-14&&q.x<W+14&&q.y>-14&&q.y<AH+14});
   if(E.id==='snow'&&e.mode==='dash'&&Math.hypot(e.x-b.nx,e.y-b.ny)<22)hurt(dmg*1.5);
-  if(false){b.pickT=6.5*b.ease+Math.random()*2.5;const ks=Object.keys(BOOSTS),low=b.hp<b.max*.5;const k=low&&Math.random()<.5?'heal':ks[Math.random()*ks.length|0];b.picks.push({x:20+Math.random()*176,y:-10,k})}
+  if((b.pickT-=dt)<=0){b.pickT=7*b.ease+Math.random()*3;const k=Math.random()<(b.hp<b.max*.5?.8:.6)?'heal':'shield';b.picks.push({x:20+Math.random()*176,y:-10,k})}
   b.picks=b.picks.filter(p=>{p.y+=40*dt;p.x+=Math.sin(b.t*2+p.y*.05)*.3;
-    if(Math.hypot(p.x-b.nx,p.y-(b.ny-6))<16){if(p.k==='heal')b.hp=Math.min(b.max,b.hp+35);else b.boost[p.k]=BOOSTS[p.k].t;b.banner={text:BOOSTS[p.k].name,t:1.4};jingle([660,880,1100]);burst(p.x,p.y,['#ffd23f','#ffffff'],14,70);return false}
+    if(Math.hypot(p.x-b.nx,p.y-(b.ny-6))<16){if(p.k==='heal')b.hp=Math.min(b.max,b.hp+30);else b.boost[p.k]=BOOSTS[p.k].t;b.banner={text:BOOSTS[p.k].name,t:1.4};jingle([660,880,1100]);burst(p.x,p.y,['#ffd23f','#ffffff'],14,70);return false}
     return p.y<AH+10});
   if((b.sayT-=dt)<=0){b.sayT=7+Math.random()*3;say(E.he,E.lines[Math.random()*E.lines.length|0])}
   if(e.hp<=0){b.over=true;b.eb=[];b.shake=.8;noise(1,.3,700);for(let i=0;i<5;i++)setTimeout(()=>B&&burst(e.x+(Math.random()-.5)*40,e.y+(Math.random()-.5)*50,['#ff3a10','#ffd060','#ffffff','#7a0a04'],30,140,.9),i*180);setTimeout(won,1700)}
